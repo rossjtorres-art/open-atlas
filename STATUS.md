@@ -12,6 +12,6 @@
 ## Open
 - Work 57 (Picasso): image dropped (in copyright, Flickr licence label invalid); now a typographic plate. Moved to images/_rejected/.
 - Bilingual titles are run together ("Les Trois Danseuses The Three Dancers"); parser artefact, not fixed for all 156.
-- `config.json` substack URL is a guess, not a confirmed publication: `[[TO FILL]]`.
+- Substack: created 2026-12-16 at openatlassurrealism.substack.com (owned by the Become Fluent Substack account; logo is still the default personal photo, language is Spanish, no posts yet).
 - Image fetcher still accepts weak matches; needs a stricter check (subject, not just title overlap) before re-running.
 - Nothing pushed; Pages/workflows untouched; IG secrets unset.
