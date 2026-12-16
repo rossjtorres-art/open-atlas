@@ -1,0 +1,36 @@
+name: Daily post
+
+on:
+  schedule:
+    - cron: "0 8 * * *"   # 08:00 UTC = 08:00/09:00 Lisbon
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Render today's card, captions and site
+        run: |
+          python scripts/02_make_posts.py --date "$(date -u +%F)"
+          python scripts/03_build_site.py
+      - name: Commit new post
+        run: |
+          git config user.name "openatlas-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add site/posts site/index.html && git commit -m "post: $(date -u +%F)" || echo "no change"
+          git push
+      - name: Publish to Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python scripts/04_post_instagram.py --date "$(date -u +%F)" || true

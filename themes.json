@@ -1,0 +1,9 @@
+{
+  "thresholds": {"label": "Thresholds", "day": "Monday", "blurb": "Doors, stairs, mirrors and the thin membrane between waking and dream.", "color": "#1B1B2F", "accent": "#E9C46A", "hashtags": "#surrealism #doors #dreams #thresholds"},
+  "maps": {"label": "Maps of the Impossible", "day": "Tuesday", "blurb": "Maps, seas, islands, roads and geographies that refuse to sit still.", "color": "#0F3D3E", "accent": "#8FB9A8", "hashtags": "#surrealism #maps #islands #exile"},
+  "body": {"label": "The Body, Rewired", "day": "Wednesday", "blurb": "Flesh, faces, masks and desires taken apart and rebuilt.", "color": "#3A1C2E", "accent": "#F2A6A6", "hashtags": "#surrealism #body #masks #desire"},
+  "machines": {"label": "Machines That Dream", "day": "Thursday", "blurb": "Assemblages, cinema, radio and objects that start to behave like minds.", "color": "#1C2A39", "accent": "#7FB3D5", "hashtags": "#surrealism #objects #assemblage #cinema"},
+  "letters": {"label": "Letters to the Night", "day": "Friday", "blurb": "Journals, manifestos, poems and printed matter: Surrealism as a paper conspiracy.", "color": "#2B2118", "accent": "#D9B382", "hashtags": "#surrealism #books #manifestos #print"},
+  "monsters": {"label": "Monsters of the Mundane", "day": "Saturday", "blurb": "Animals, plants, myths and ordinary things turned uncanny.", "color": "#20301C", "accent": "#C7D59F", "hashtags": "#surrealism #uncanny #myth #animals"},
+  "exile": {"label": "Exile Atlas", "day": "Sunday", "blurb": "Exile, borders and the cities where Surrealism landed and changed.", "color": "#2C2C2C", "accent": "#E07A5F", "hashtags": "#surrealism #exile #borders #history"}
+}
