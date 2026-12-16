@@ -130,7 +130,15 @@ def make_text_card(row, th):
     return im
 
 def caption_for(row, th):
-    cap = row['caption']
+    lines = row['caption'].split('\n')
+    for i, l in enumerate(lines):
+        if l.startswith('#'):
+            tags = []
+            for t in l.split():
+                if t not in tags:
+                    tags.append(t)
+            lines[i] = ' '.join(tags)
+    cap = '\n'.join(lines)
     if row.get('credit'):
         cap += f"\n\nImage: {row['credit']}"
     return cap
