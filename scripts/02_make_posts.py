@@ -118,7 +118,10 @@ def make_text_card(row, th):
     d.line([(64, y), (1016, y)], fill=accent, width=3)
     d.text((64, y + 28), row['artist_short'].upper(), font=font(F_SANS, 44), fill=accent)
     meta = row['work_date'] + ((' · ' + row['medium']) if row['medium'] else '')
-    d.text((64, y + 84), meta[:80], font=font(F_SANS_REG, 24), fill=PAPER)
+    my = y + 84
+    for ln in wrap(d, meta, font(F_SANS_REG, 24), 950)[:3]:
+        d.text((64, my), ln, font=font(F_SANS_REG, 24), fill=PAPER)
+        my += 32
     blurb = wrap(d, th['blurb'], font(F_SANS_REG, 26), 900)[:2]
     by = 1130
     for ln in blurb:

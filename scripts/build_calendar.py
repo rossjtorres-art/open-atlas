@@ -8,10 +8,10 @@ works = json.load(open(SRC))
 
 # Editorial theme overrides (index by work number n) — hand-checked
 OVERRIDES = {
- 3:'thresholds', 4:'letters', 5:'letters', 6:'letters', 7:'monsters',
+ 3:'thresholds', 4:'letters', 5:'letters', 6:'letters', 7:'thresholds',
  8:'thresholds', 9:'monsters', 10:'exile', 11:'monsters', 12:'body', 13:'monsters',
- 14:'body', 15:'monsters', 17:'monsters', 18:'body', 19:'thresholds', 20:'machines',
- 21:'letters', 22:'monsters', 25:'letters', 26:'letters', 27:'exile', 28:'letters',
+ 14:'body', 15:'maps', 17:'monsters', 18:'machines', 19:'thresholds', 20:'machines',
+ 21:'letters', 22:'machines', 25:'letters', 26:'letters', 27:'exile', 28:'letters',
  29:'monsters', 32:'machines', 33:'monsters', 34:'machines', 35:'machines',
  40:'monsters', 42:'maps', 43:'thresholds', 44:'exile', 46:'thresholds', 47:'monsters',
  48:'exile', 49:'exile', 50:'exile', 51:'exile', 52:'letters', 53:'monsters',
@@ -21,18 +21,18 @@ OVERRIDES = {
  74:'exile', 75:'letters', 76:'letters', 77:'letters', 78:'letters', 79:'exile',
  80:'exile', 81:'monsters', 82:'monsters', 83:'monsters', 84:'monsters',
  85:'body', 86:'body', 87:'exile', 88:'body', 89:'maps', 90:'letters', 91:'maps',
- 92:'letters', 93:'letters', 94:'letters', 95:'letters', 96:'machines', 97:'body',
+ 92:'exile', 93:'exile', 94:'letters', 95:'letters', 96:'machines', 97:'machines',
  98:'machines', 99:'thresholds', 100:'maps', 101:'machines', 102:'monsters',
  103:'monsters', 104:'body', 105:'thresholds', 106:'thresholds', 107:'body',
- 108:'monsters', 109:'body', 110:'machines', 111:'body', 112:'maps', 113:'body',
- 114:'body', 115:'body', 116:'body', 117:'body', 118:'body', 119:'monsters',
- 120:'monsters', 121:'body', 122:'body', 123:'exile', 124:'exile', 125:'maps',
+ 108:'monsters', 109:'machines', 110:'machines', 111:'body', 112:'maps', 113:'thresholds',
+ 114:'body', 115:'exile', 116:'exile', 117:'exile', 118:'thresholds', 119:'monsters',
+ 120:'monsters', 121:'exile', 122:'exile', 123:'exile', 124:'exile', 125:'maps',
  126:'thresholds', 127:'maps', 128:'thresholds', 129:'exile', 130:'monsters',
- 131:'letters', 132:'maps', 133:'maps', 134:'monsters', 135:'thresholds',
+ 131:'exile', 132:'maps', 133:'maps', 134:'monsters', 135:'thresholds',
  136:'thresholds', 137:'body', 138:'body', 139:'monsters', 140:'monsters',
- 141:'monsters', 142:'maps', 143:'maps', 144:'body', 145:'monsters', 146:'maps',
- 147:'monsters', 148:'body', 149:'monsters', 150:'maps', 151:'monsters',
- 152:'thresholds', 153:'body', 154:'monsters', 155:'body', 156:'body',
+ 141:'monsters', 142:'maps', 143:'maps', 144:'body', 145:'maps', 146:'maps',
+ 147:'monsters', 148:'body', 149:'monsters', 150:'maps', 151:'machines',
+ 152:'thresholds', 153:'body', 154:'maps', 155:'body', 156:'body',
 }
 
 def year(w):
