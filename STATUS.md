@@ -15,3 +15,10 @@
 - Substack: created 2026-12-16 at openatlassurrealism.substack.com (owned by the Become Fluent Substack account; logo is still the default personal photo, language is Spanish, no posts yet).
 - Image fetcher still accepts weak matches; needs a stricter check (subject, not just title overlap) before re-running.
 - Nothing pushed; Pages/workflows untouched; IG secrets unset.
+
+## 2026-12-23
+- Done: IG @openatlas.surrealism (Creator) linked to FB Page "Open Atlas"; Meta app "Open Atlas" (ID 1158513273846267) with content publishing permissions, Facebook Login setup.
+- Open: run `python3 scripts/05_set_instagram_secrets.py` (saves both GitHub secrets). After that the daily job posts to Instagram on its own.
+- Fixed: all 156 cards rendered on the Mac and committed (GitHub runner lacks the fonts); a missing font is now an error. Re-render and push after any calendar change.
+- Fixed: posting script on Graph API v26.0. Site archive lists only dates up to today.
+- Still open: the daily job commits the rebuilt site but does not deploy it, so the live archive only updates on a manual push.

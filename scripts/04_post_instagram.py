@@ -54,7 +54,7 @@ def main():
         print('IG_ACCESS_TOKEN / IG_USER_ID not set — skipping Instagram publish')
         return
 
-    base = 'https://graph.facebook.com/v21.0'
+    base = 'https://graph.facebook.com/v26.0'
     creation = api(f'{base}/{user}/media', {'image_url': image_url, 'caption': caption, 'access_token': token})
     res = api(f'{base}/{user}/media_publish', {'creation_id': creation['id'], 'access_token': token})
     print('published:', res)

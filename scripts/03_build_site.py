@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static site builder for Open Atlas (index.html)."""
-import csv, html, json, pathlib
+import csv, datetime, html, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = ROOT / 'site'
@@ -9,7 +9,9 @@ themes = json.load(open(ROOT / 'themes.json'))
 rows = list(csv.DictReader(open(ROOT / 'calendar.csv', encoding='utf-8')))
 
 start = cfg['start_date']
-posts = [r for r in rows if (SITE / 'posts' / f"{r['date']}.jpg").exists()][:14][::-1]
+# Cards are rendered ahead of time, so list only the ones whose date has arrived.
+today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+posts = [r for r in rows if r['date'] <= today and (SITE / 'posts' / f"{r['date']}.jpg").exists()][-14:][::-1]
 
 theme_cards = ''.join(f'''
     <article class="theme-card" style="--bg:{t['color']};--ac:{t['accent']}">

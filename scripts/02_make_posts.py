@@ -17,10 +17,8 @@ F_MONO = '/System/Library/Fonts/Menlo.ttc'
 PAPER = (242, 238, 228)
 
 def font(path, size, index=0):
-    try:
-        return ImageFont.truetype(path, size, index=index)
-    except Exception:
-        return ImageFont.load_default()
+    # No fallback: a default font makes an unreadable card, which must never be posted.
+    return ImageFont.truetype(path, size, index=index)
 
 def hexrgb(h):
     h = h.lstrip('#')
@@ -106,7 +104,11 @@ def make_text_card(row, th):
     f = fit_font(d, ' '.join(row['title'].split()[:4]), F_DISPLAY, 88, 54, 940)
     lines = wrap(d, row['title'], f, 940)
     if len(lines) > 5:
-        f = font(F_DISPLAY, 54); lines = wrap(d, row['title'], f, 940)[:5]
+        size = 54
+        f = font(F_DISPLAY, size); lines = wrap(d, row['title'], f, 940)
+        while len(lines) > 5 and size > 30:  # shrink rather than cut the title off
+            size -= 4
+            f = font(F_DISPLAY, size); lines = wrap(d, row['title'], f, 940)
     line_h = int(f.size * 1.18)
     total = line_h * len(lines)
     y = 300 + (520 - total) // 2
